@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Free Fire Headshot Panel</string>
+    <string name="title_activity_main">Headshot Panel</string>
+    <string name="action_settings">Settings</string>
+    <string name="section_format">Hello World from section: %1$d</string>
+    <string name="tab_text_1">Controls</string>
+    <string name="tab_text_2">Settings</string>
+    <string name="tab_text_3">Stats</string>
+    <string name="headshot_enabled">Headshots Enabled</string>
+    <string name="headshot_disabled">Headshots Disabled</string>
+    <string name="sensitivity">Sensitivity</string>
+    <string name="accuracy">Accuracy</string>
+    <string name="auto_headshot">Auto Headshot</string>
+    <string name="advanced_mode">Advanced Mode</string>
+    <string name="anti_ban">Anti-Ban</string>
+    <string name="reset_settings">Reset Settings</string>
+    <string name="save_settings">Save Settings</string>
+    <string name="settings_saved">Settings Saved</string>
+    <string name="settings_reset">Settings Reset</string>
+</resources>

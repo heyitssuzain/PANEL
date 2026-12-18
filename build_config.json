@@ -1,0 +1,57 @@
+{
+  "project": {
+    "name": "aurora",
+    "version": "1.0.0",
+    "description": "Free Fire Anti-Ban Panel"
+  },
+  "build": {
+    "cmake": {
+      "minimum_version": "3.4",
+      "standard": "c++17"
+    },
+    "android": {
+      "platform": "android-24",
+      "abi": "arm64-v8a"
+    },
+    "compiler": {
+      "flags": [
+        "-O2",
+        "-fvisibility=hidden",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-exceptions",
+        "-fno-rtti"
+      ]
+    }
+  },
+  "files": {
+    "sources": [
+      "src/proc_scan.cpp",
+      "src/ptrace_attach.cpp", 
+      "src/elf_maps.cpp",
+      "src/metadata.cpp",
+      "src/il2cpp_resolve.cpp",
+      "src/patch_engine.cpp",
+      "src/verify.cpp",
+      "src/api.cpp",
+      "src/jni_bridge.cpp"
+    ],
+    "headers": [
+      "include/api.h",
+      "include/proc_scan.h",
+      "include/ptrace_attach.h",
+      "include/elf_maps.h",
+      "include/metadata.h",
+      "include/il2cpp_resolve.h",
+      "include/patch_engine.h",
+      "include/verify.h"
+    ]
+  },
+  "dependencies": [
+    "android.log"
+  ],
+  "output": {
+    "library": "libaurora-core.so",
+    "architecture": "arm64-v8a"
+  }
+}

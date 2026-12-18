@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="HeadshotPanel">
+        <!-- Custom attributes for the headshot panel -->
+        <attr name="panelEnabled" format="boolean" />
+        <attr name="sensitivity" format="float" />
+        <attr name="accuracy" format="float" />
+        <attr name="antiBanEnabled" format="boolean" />
+    </declare-styleable>
+</resources>
