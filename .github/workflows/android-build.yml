@@ -66,11 +66,28 @@ jobs:
         if [ -f build.log ]; then
           echo "## Gradle failure excerpt" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          tail -n 80 build.log >> "$GITHUB_STEP_SUMMARY"
+          tail -n 120 build.log >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          { grep -n -E "FAILURE:|What went wrong|Caused by:|error:|Execution failed|Exception" build.log || tail -n 20 build.log; } | tail -n 10 | cut -c1-900 | while IFS= read -r line; do
-            echo "::error::$line"
-          done
+          python3 - <<'PY'
+        import re, urllib.parse
+        lines = open('build.log', encoding='utf-8', errors='replace').read().splitlines()
+        context = []
+        for i, l in enumerate(lines):
+            if 'What went wrong' in l:
+                context = lines[max(0, i - 45):i + 30]
+                break
+        errs = [l for l in lines if re.search(r'(^|:\s*)(Error|ERROR):', l)]
+        lit = [l for l in lines if re.search(r'lint-results|lintVital|Lint found', l, re.I)]
+        parts = []
+        if errs:
+            parts.append('--- error lines ---\n' + '\n'.join(errs[:25]))
+        if lit:
+            parts.append('--- lint references ---\n' + '\n'.join(lit[:10]))
+        if context:
+            parts.append('--- failure context ---\n' + '\n'.join(context))
+        msg = ('\n\n'.join(parts) or '\n'.join(lines[-50:]))[:6500]
+        print('::error title=Gradle failure::' + urllib.parse.quote(msg, safe=''))
+        PY
         fi
 
     - name: Verify APK
