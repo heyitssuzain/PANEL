@@ -2,6 +2,7 @@
     <string name="app_name">Free Fire Headshot Panel</string>
     <string name="title_activity_main">Headshot Panel</string>
     <string name="action_settings">Settings</string>
+    <string name="settings">Settings</string>
     <string name="section_format">Hello World from section: %1$d</string>
     <string name="tab_text_1">Controls</string>
     <string name="tab_text_2">Settings</string>
