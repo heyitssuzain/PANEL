@@ -3,6 +3,7 @@ plugins {
 }
 
 android {
+    namespace 'com.freefire.panel'
     compileSdk 33
 
     defaultConfig {
@@ -15,10 +16,25 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        release {
+            if (System.getenv("AURORA_KEYSTORE") != null) {
+                storeFile file(System.getenv("AURORA_KEYSTORE"))
+                storePassword System.getenv("AURORA_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("AURORA_KEY_ALIAS")
+                keyPassword System.getenv("AURORA_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig System.getenv("AURORA_KEYSTORE") != null ? signingConfigs.release : signingConfigs.debug
+        }
+        debug {
+            signingConfig signingConfigs.debug
         }
     }
     compileOptions {
