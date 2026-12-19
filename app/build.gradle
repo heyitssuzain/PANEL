@@ -5,6 +5,7 @@ plugins {
 android {
     namespace 'com.freefire.panel'
     compileSdk 33
+    buildToolsVersion "33.0.2"
 
     defaultConfig {
         applicationId "com.freefire.panel"
