@@ -32,6 +32,17 @@ public class MainActivity extends AppCompatActivity {
         // not fire toggle callbacks (and service start/stop) on its own.
         loadSettings();
         setupListeners();
+
+        // Keep the original behavior: prepare the background service at launch.
+        ensureServiceStarted();
+    }
+
+    private void ensureServiceStarted() {
+        try {
+            startService(new Intent(this, HeadshotService.class));
+        } catch (Exception e) {
+            Log.e(TAG, "Unable to pre-start HeadshotService", e);
+        }
     }
 
     private void initViews() {
