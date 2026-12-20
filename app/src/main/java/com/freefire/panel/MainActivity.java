@@ -3,19 +3,21 @@ package com.freefire.panel;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.view.View;
+import android.util.Log;
 import android.widget.Button;
-import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SwitchCompat;
 
 public class MainActivity extends AppCompatActivity {
 
-    private Switch headshotSwitch;
-    private Switch advancedSwitch;
-    private Switch antiBanSwitch;
+    private static final String TAG = "MainActivity";
+
+    private SwitchCompat headshotSwitch;
+    private SwitchCompat advancedSwitch;
+    private SwitchCompat antiBanSwitch;
     private Button settingsButton;
     private TextView statusText;
     private SharedPreferences sharedPreferences;
@@ -26,11 +28,10 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         initViews();
-        setupListeners();
+        // Restore saved switch state before installing listeners so startup does
+        // not fire toggle callbacks (and service start/stop) on its own.
         loadSettings();
-        
-        // Start the headshot service
-        startService(new Intent(this, HeadshotService.class));
+        setupListeners();
     }
 
     private void initViews() {
@@ -73,25 +74,35 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void startHeadshotService() {
-        Intent intent = new Intent(this, HeadshotService.class);
-        intent.putExtra("enabled", true);
-        startService(intent);
+        try {
+            Intent intent = new Intent(this, HeadshotService.class);
+            intent.putExtra("enabled", true);
+            startService(intent);
+        } catch (Exception e) {
+            // Some OEM firmware blocks starting services from the background.
+            // Never let that crash the UI.
+            Log.e(TAG, "Unable to start HeadshotService", e);
+            Toast.makeText(this, "Service unavailable on this device", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void stopHeadshotService() {
-        Intent intent = new Intent(this, HeadshotService.class);
-        intent.putExtra("enabled", false);
-        stopService(intent);
+        try {
+            Intent intent = new Intent(this, HeadshotService.class);
+            stopService(intent);
+        } catch (Exception e) {
+            Log.e(TAG, "Unable to stop HeadshotService", e);
+        }
     }
 
     private void loadSettings() {
         boolean isEnabled = sharedPreferences.getBoolean("headshot_enabled", false);
         headshotSwitch.setChecked(isEnabled);
         statusText.setText(isEnabled ? getString(R.string.headshot_enabled) : getString(R.string.headshot_disabled));
-        
+
         boolean isAdvanced = sharedPreferences.getBoolean("advanced_mode", true);
         advancedSwitch.setChecked(isAdvanced);
-        
+
         boolean isAntiBan = sharedPreferences.getBoolean("anti_ban_mode", true);
         antiBanSwitch.setChecked(isAntiBan);
     }

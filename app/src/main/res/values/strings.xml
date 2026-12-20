@@ -18,4 +18,5 @@
     <string name="save_settings">Save Settings</string>
     <string name="settings_saved">Settings Saved</string>
     <string name="settings_reset">Settings Reset</string>
+    <string name="disclaimer">Offline training/simulation panel. It does not read, modify or interact with Free Fire or any other game.</string>
 </resources>

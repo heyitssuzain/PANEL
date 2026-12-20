@@ -53,11 +53,11 @@ jobs:
         echo "AURORA_KEY_ALIAS=aurora" >> "$GITHUB_ENV"
         echo "AURORA_KEY_PASSWORD=$PASS" >> "$GITHUB_ENV"
 
-    - name: Build release APK
+    - name: Run unit tests and build release APK
       shell: bash
       run: |
         set -o pipefail
-        gradle assembleRelease --no-daemon --stacktrace 2>&1 | tee build.log
+        gradle testDebugUnitTest assembleRelease --no-daemon --stacktrace 2>&1 | tee build.log
 
     - name: Report Gradle failure
       if: failure()

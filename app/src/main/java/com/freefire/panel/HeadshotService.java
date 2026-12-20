@@ -14,26 +14,32 @@ public class HeadshotService extends Service {
     public void onCreate() {
         super.onCreate();
         Log.d(TAG, "Headshot service created");
-        detector = new AdvancedHeadshotDetector(this);
+        try {
+            detector = new AdvancedHeadshotDetector(this);
+        } catch (Throwable t) {
+            Log.e(TAG, "Failed to create detector", t);
+        }
     }
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        if (intent != null) {
+        if (intent != null && detector != null) {
             boolean enabled = intent.getBooleanExtra("enabled", false);
             isEnabled = enabled;
-            
+
             Log.d(TAG, "Service started with enabled: " + enabled);
-            
-            if (enabled) {
-                // Start the detection process
-                detector.startDetection();
-            } else {
-                // Stop the detection process
-                detector.stopDetection();
+
+            try {
+                if (enabled) {
+                    detector.startDetection();
+                } else {
+                    detector.stopDetection();
+                }
+            } catch (Throwable t) {
+                Log.e(TAG, "Detector state change failed", t);
             }
         }
-        
+
         return START_STICKY;
     }
 
@@ -47,7 +53,11 @@ public class HeadshotService extends Service {
         super.onDestroy();
         Log.d(TAG, "Headshot service destroyed");
         if (detector != null) {
-            detector.stopDetection();
+            try {
+                detector.stopDetection();
+            } catch (Throwable t) {
+                Log.e(TAG, "Failed to stop detector", t);
+            }
         }
     }
 }
